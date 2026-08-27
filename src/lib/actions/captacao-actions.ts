@@ -2,7 +2,7 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { captacaoSchema } from "@/lib/validators/schemas";
-import { MockBusinessDataProvider } from "@/lib/providers/mock-business-data-provider";
+import { OsmBusinessDataProvider } from "@/lib/providers/osm-business-data-provider";
 import { classifyWebsiteStatus } from "@/lib/detection/website-detector";
 import { computeLeadScore } from "@/lib/scoring/lead-score";
 import { relevanceForNicho } from "@/lib/constants/nichos";
@@ -43,13 +43,21 @@ export async function runCaptacaoAction(input: unknown): Promise<RunCaptacaoResu
     return { success: false, error: "Sessão expirada. Faça login novamente." };
   }
 
-  const rawResults = await MockBusinessDataProvider.search({
-    state: params.estado,
-    city: params.cidade,
-    neighborhood: params.bairro,
-    niche: params.nicho,
-    limit: params.quantidade,
-  });
+  let rawResults;
+  try {
+    rawResults = await OsmBusinessDataProvider.search({
+      state: params.estado,
+      city: params.cidade,
+      neighborhood: params.bairro,
+      niche: params.nicho,
+      limit: params.quantidade,
+    });
+  } catch {
+    return {
+      success: false,
+      error: "Não foi possível consultar o OpenStreetMap agora. Tente novamente em instantes.",
+    };
+  }
 
   const nicheRelevance = relevanceForNicho(params.nicho);
 

@@ -46,7 +46,13 @@
       "Bash(echo \"user.name: [$\\(git config --global user.name\\)]\")",
       "Bash(echo \"user.email: [$\\(git config --global user.email\\)]\")",
       "Bash(git ls-remote *)",
-      "Bash(echo \"EXIT CODE: $?\")"
+      "Bash(echo \"EXIT CODE: $?\")",
+      "Bash(node \"/c/Users/amand/AppData/Local/Temp/claude/c--Users-amand-Downloads-Capta--o-inteligente/b1f57065-f82a-4440-ae97-8bc6218e23ba/scratchpad/osm-test.mjs\")",
+      "Bash(node test-osm.js)",
+      "Bash(node make-user.js)",
+      "Bash(node debug-login.js)",
+      "Bash(node cleanup2.js)",
+      "Bash(rm -f /c/Users/amand/AppData/Local/Temp/claude/c--Users-amand-Downloads-Capta--o-inteligente/b1f57065-f82a-4440-ae97-8bc6218e23ba/scratchpad/pw-check/*.js)"
     ],
     "additionalDirectories": [
       "C:\\Users\\amand\\AppData\\Local\\Temp\\claude\\c--Users-amand-Downloads-Capta--o-inteligente\\b1f57065-f82a-4440-ae97-8bc6218e23ba\\scratchpad\\pw-check"
